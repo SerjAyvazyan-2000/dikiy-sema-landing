@@ -22,7 +22,7 @@
   position: absolute; right: -8%; top: 8%;
   width: 52vw; height: 52vw; max-width: 720px; max-height: 720px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 212, 0, .55), rgba(255, 212, 0, 0) 62%);
+  background: radial-gradient(circle, rgba(56, 182, 255, .55), rgba(56, 182, 255, 0) 62%);
   pointer-events: none;
 }
 .hero__big {
@@ -80,7 +80,7 @@
   margin-top: 22px;
   max-width: 52ch;
   font-size: clamp(16px, 1.25vw, 18.5px);
-  color: #34322d;
+  color: #2c3a4b;
 }
 
 .hero__actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
@@ -121,7 +121,7 @@
   position: absolute; right: -10%; top: 6%;
   width: 78%; aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--y);
+  background: linear-gradient(140deg, #8ad4ff, #38b6ff 45%, #1d5fe0);
 }
 .hero__visual::after {
   content: "";
@@ -155,7 +155,7 @@
   border: 1px solid rgba(10, 10, 10, .08);
   font-family: var(--f-mono); font-size: 13.5px; line-height: 1.55; color: var(--ink);
 }
-.chip--code b { color: #b8860b; font-weight: 700; }
+.chip--code b { color: #1565c0; font-weight: 700; }
 .chip--code i { font-style: normal; background: var(--y); padding: 0 4px; border-radius: 4px; }
 
 .chip--tag {

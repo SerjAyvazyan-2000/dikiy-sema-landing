@@ -1,20 +1,20 @@
 /* ============ BASE: переменные, сброс, типографика, кнопки ============ */
 :root {
-  --bg: #0a0a0a;
-  --bg-2: #111111;
-  --card: #171717;
-  --card-2: #1f1f1f;
-  --line: rgba(255, 255, 255, .1);
-  --line-2: rgba(255, 255, 255, .18);
-  --text: #f6f5f0;
-  --muted: #a6a59f;
-  --y: #ffd400;
-  --y-2: #ffe459;
-  --y-soft: rgba(255, 212, 0, .14);
-  --light: #f4f2ec;
-  --light-2: #e8e5dc;
-  --ink: #0a0a0a;
-  --ink-muted: #55534d;
+  --bg: #060a10;
+  --bg-2: #0a111b;
+  --card: #0f1824;
+  --card-2: #15212f;
+  --line: rgba(160, 200, 255, .11);
+  --line-2: rgba(160, 200, 255, .2);
+  --text: #f1f6fd;
+  --muted: #95a3b6;
+  --y: #38b6ff;
+  --y-2: #8ad4ff;
+  --y-soft: rgba(56, 182, 255, .14);
+  --light: #eef4fb;
+  --light-2: #dce7f3;
+  --ink: #061220;
+  --ink-muted: #4a5a6e;
 
   --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
   --f-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -158,7 +158,7 @@ mark {
 
 .btn--accent { background: var(--y); color: var(--ink); }
 .btn--accent::before { background: var(--text); }
-.btn--accent:hover { box-shadow: 0 0 0 6px var(--y-soft), 0 18px 40px -16px rgba(255, 212, 0, .55); }
+.btn--accent:hover { box-shadow: 0 0 0 6px var(--y-soft), 0 18px 40px -16px rgba(56, 182, 255, .55); }
 
 .btn--ghost { color: var(--text); border-color: var(--line-2); }
 .btn--ghost::before { background: var(--y); }

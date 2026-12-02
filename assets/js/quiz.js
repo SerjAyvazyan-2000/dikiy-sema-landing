@@ -46,7 +46,7 @@
       btn.classList.add('is-wrong');
       opts.forEach((o) => { o.disabled = true; });
       retry.hidden = false;
-      if (dots[Math.min(attempts, 2)]) dots[Math.min(attempts, 2)].style.background = '#0a0a0a';
+      if (dots[Math.min(attempts, 2)]) dots[Math.min(attempts, 2)].style.background = '#061220';
     }
     // фидбек должен быть виден на телефоне
     if (window.innerWidth < 900) setTimeout(() => fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 120);
