@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Подготовка к ЕГЭ по информатике с Семёном Мошковцевым — Дикий Сёма</title>
+  <meta name="description" content="Онлайн-подготовка к ЕГЭ по информатике с Семёном Мошковцевым: дважды 100 баллов, вебинары, практика с кураторами, чат и пробники раз в месяц.">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta property="og:title" content="Подготовка к ЕГЭ по информатике с Семёном Мошковцевым">
+  <meta property="og:description" content="Дважды 100 баллов на ЕГЭ. Вебинары, практика с кураторами, чат и пробники.">
+  <meta property="og:image" content="assets/images/og.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0a'/%3E%3Ctext x='50%25' y='58%25' text-anchor='middle' font-family='Arial' font-weight='900' font-size='30' fill='%23ffd400'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800;900&family=Onest:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/images/semen-hero.webp" type="image/webp">
+  <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 100 100"><path d="M43 0h14l-2 37 32-20 7 12-33 17 33 17-7 12-32-20 2 37H43l2-37-32 20-7-12 33-17L6 29l7-12 32 20z" fill="currentColor"/></symbol></svg>
+
+<a class="skip" href="#main">Перейти к содержанию</a>
+
+<!-- ============ HEADER ============ -->
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="#hero" class="logo" aria-label="Дикий Сёма — на главную">
+      <span class="logo__mark">&gt;_</span>
+      <span class="logo__text">Дикий Сёма<small>ЕГЭ · информатика</small></span>
+    </a>
+
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#about">О Семёне</a>
+      <a href="#task">Задача</a>
+      <a href="#lessons">Занятия</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="#program">Программа и цена</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+
+    <a href="#form" class="btn btn--accent btn--sm header__cta" data-goal="lessons"><span>Записаться</span></a>
+
+    <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__bg" aria-hidden="true">
+    <span class="menu__blob"></span>
+    <span class="menu__code">01001000 01101001</span>
+  </div>
+  <nav class="menu__nav" aria-label="Мобильное меню">
+    <a href="#about"><i>01</i>О Семёне</a>
+    <a href="#task"><i>02</i>Реши задачу</a>
+    <a href="#lessons"><i>03</i>Как устроены занятия</a>
+    <a href="#reviews"><i>04</i>Отзывы</a>
+    <a href="#program"><i>05</i>Программа и цена</a>
+    <a href="#faq"><i>06</i>Вопросы</a>
+  </nav>
+  <div class="menu__foot">
+    <a href="#form" class="btn btn--accent btn--wide" data-goal="lessons"><span>Записаться на занятия</span></a>
+    <div class="menu__links">
+      <a href="https://t.me/dikiysema" target="_blank" rel="noopener">Канал</a>
+      <a href="https://t.me/otzyvbrayni" target="_blank" rel="noopener">Отзывы</a>
+      <a href="https://t.me/your_best_tutor" target="_blank" rel="noopener">Написать Семёну</a>
+    </div>
+  </div>
+</div>
+
+<main id="main">
+
+<!-- ============ 1. HERO ============ -->
+<section class="hero" id="hero">
+  <div class="hero__grid-bg" aria-hidden="true"></div>
+  <div class="hero__glow" aria-hidden="true" data-speed="-0.15"></div>
+  <div class="hero__big" aria-hidden="true" data-speed="0.25">100</div>
+  <svg class="star star--hero" data-speed="-0.3" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="eyebrow reveal"><svg class="eyebrow__star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>Онлайн-курс · канал «Дикий Сёма»</p>
+      <h1 class="hero__title reveal">
+        <span class="line">Подготовка</span>
+        <span class="line">к ЕГЭ по <mark>информатике</mark></span>
+        <span class="line line--sub">с Семёном Мошковцевым</span>
+      </h1>
+      <p class="hero__lead reveal">
+        Привет, я Семён. Если Python пока даётся тяжело — начнём с первой программы. Если уже решаешь варианты — разберём задачи, на которых теряешь баллы.
+      </p>
+      <div class="hero__actions reveal">
+        <a href="#task" class="btn btn--accent"><span>Попробовать задачу</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#program" class="btn btn--ghost"><span>Программа и цена</span></a>
+      </div>
+      <ul class="hero__facts reveal">
+        <li><b>100</b><span>баллов<br>в 2025 и 2026</span></li>
+        <li><b>81,4</b><span>средний балл<br>учеников</span></li>
+        <li><b>4</b><span>года готовлю<br>к экзаменам</span></li>
+      </ul>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__photo" data-speed="0.08">
+        <picture>
+          <source srcset="assets/images/semen-hero.webp" type="image/webp">
+          <img src="assets/images/semen-hero.jpg" alt="Семён Мошковцев, преподаватель информатики" width="960" height="1706" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="chip chip--score" data-speed="-0.12">
+        <span class="chip__label">ЕГЭ-2026 · Информатика</span>
+        <span class="chip__value">100<small>/100</small></span>
+      </div>
+      <div class="chip chip--code" data-speed="0.18">
+        <code><b>for</b> i <b>in</b> range(<i>100</i>):<br>&nbsp;&nbsp;solve(task)</code>
+      </div>
+      <div class="chip chip--tag" data-speed="-0.22">✦ Python с нуля</div>
+    </div>
+  </div>
+
+  <a href="#about" class="hero__scroll" aria-label="Листать вниз"><span></span></a>
+</section>
+
+<!-- marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Python</span><i>✦</i><span>Системы счисления</span><i>✦</i><span>Кодирование изображений</span><i>✦</i><span>Логика</span><i>✦</i><span>Рекурсия</span><i>✦</i><span>Динамика</span><i>✦</i><span>Файлы</span><i>✦</i><span>Графы</span><i>✦</i>
+    <span>Python</span><i>✦</i><span>Системы счисления</span><i>✦</i><span>Кодирование изображений</span><i>✦</i><span>Логика</span><i>✦</i><span>Рекурсия</span><i>✦</i><span>Динамика</span><i>✦</i><span>Файлы</span><i>✦</i><span>Графы</span><i>✦</i>
+  </div>
+</div>
+
+<!-- ============ 2. ABOUT / STORY ============ -->
+<section class="section about" id="about">
+  <div class="container">
+    <p class="section__num reveal"><span>01</span> / почему с Семёном</p>
+    <h2 class="section__title reveal">В 11-м классе я сдал информатику на&nbsp;<span class="score-bad">85</span>. Потом дважды вернулся на&nbsp;ЕГЭ и&nbsp;взял&nbsp;<span class="score-good">100</span></h2>
+
+    <div class="about__grid">
+      <figure class="about__then reveal" data-speed="0.06">
+        <picture>
+          <source srcset="assets/images/semen-school.webp" type="image/webp">
+          <img src="assets/images/semen-school.jpg" alt="Семён в школьные годы" width="720" height="1080" loading="lazy">
+        </picture>
+        <figcaption><span>тогда</span> пробники 93–95 → ЕГЭ 85</figcaption>
+      </figure>
+
+      <div class="about__story">
+        <div class="timeline">
+          <div class="timeline__item reveal">
+            <span class="timeline__year">11 класс</span>
+            <p>На пробниках набирал <b>93–95</b>, а на самом экзамене получил <b>85</b>. Поэтому знаю, каково это — уметь решать дома и переживать за результат на ЕГЭ.</p>
+            <a class="link" href="https://t.me/dikiysema/60" target="_blank" rel="noopener">Школьный результат ↗</a>
+          </div>
+          <div class="timeline__item reveal">
+            <span class="timeline__year">2025</span>
+            <p>Уже преподавателем снова пошёл сдавать информатику — <b>100 баллов</b>.</p>
+          </div>
+          <div class="timeline__item timeline__item--hot reveal">
+            <span class="timeline__year">2026</span>
+            <p>И ещё раз — <b>100 баллов</b>. Сдаю сам, чтобы знать экзамен изнутри, а не по слухам.</p>
+            <a class="link" href="https://t.me/dikiysema/221" target="_blank" rel="noopener">Опыт и две сотни ↗</a>
+          </div>
+        </div>
+
+        <ul class="stats reveal">
+          <li><b data-count="4">0</b><span>года готовлю к экзаменам</span></li>
+          <li><b data-count="100" data-plus="+">0</b><span>учеников обучил</span></li>
+          <li><b data-count="81.4" data-decimals="1">0</b><span>средний балл учеников</span></li>
+        </ul>
+
+        <p class="about__unis reveal">Ученики поступают в&nbsp;<span>ИТМО</span><span>МГТУ им. Баумана</span><span>МПУ</span><span>МАИ</span><span>МИРЭА</span></p>
+
+        <a href="#task" class="about__next reveal">Давай покажу на одной задаче, как я объясняю <span aria-hidden="true">↓</span></a>
+      </div>
+
+      <figure class="about__now reveal" data-speed="-0.08">
+        <picture>
+          <source srcset="assets/images/semen-now.webp" type="image/webp">
+          <img src="assets/images/semen-now.jpg" alt="Семён Мошковцев сейчас" width="820" height="986" loading="lazy">
+        </picture>
+        <figcaption><span>сейчас</span> 100 + 100</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3. QUIZ ============ -->
+<section class="section task" id="task">
+  <div class="task__bg" aria-hidden="true" data-speed="0.12">0110 1001<br>1010 0110<br>0001 1111</div>
+  <div class="container task__inner">
+    <div class="task__intro">
+      <p class="section__num reveal"><span>02</span> / реши одну задачу со мной</p>
+      <h2 class="section__title reveal">Минута — и&nbsp;ты&nbsp;поймёшь, <mark>как я&nbsp;объясняю</mark></h2>
+      <p class="task__text reveal">Это задание №7 — по нему у меня есть собственные разборы. Ошибиться не страшно: ошибка просто покажет, куда смотреть.</p>
+      <a class="link reveal" href="https://t.me/dikiysema/64" target="_blank" rel="noopener">Пример разбора из канала ↗</a>
+    </div>
+
+    <div class="quiz reveal" id="quiz">
+      <div class="quiz__head">
+        <span class="quiz__badge">Задание №7</span>
+        <span class="quiz__dots"><i></i><i></i><i></i></span>
+      </div>
+      <p class="quiz__q">Несжатое изображение занимает <b>2&nbsp;Мбайт</b>. Его ширину и высоту уменьшили вдвое. Глубина цвета осталась прежней. Сколько памяти теперь занимают пиксели?</p>
+
+      <div class="quiz__options" role="group" aria-label="Варианты ответа">
+        <button class="quiz__opt" data-answer="wrong-1mb">1 Мбайт</button>
+        <button class="quiz__opt" data-answer="right">512 Кбайт</button>
+        <button class="quiz__opt" data-answer="wrong-256">256 Кбайт</button>
+      </div>
+
+      <div class="quiz__feedback" id="quizFeedback" aria-live="polite" hidden>
+        <div class="quiz__author">
+          <img src="assets/images/semen-now.webp" alt="" width="40" height="40">
+          <span>Семён</span>
+        </div>
+        <p class="quiz__msg" id="quizMsg"></p>
+        <div class="quiz__grids" id="quizGrids" hidden>
+          <div class="grid-demo">
+            <div class="grid-demo__cells grid-demo__cells--4" id="grid4"></div>
+            <span>было 4×4</span>
+          </div>
+          <span class="grid-demo__arrow">→</span>
+          <div class="grid-demo">
+            <div class="grid-demo__cells grid-demo__cells--2" id="grid2"></div>
+            <span>стало 2×2</span>
+          </div>
+        </div>
+        <button class="btn btn--ghost btn--sm quiz__retry" id="quizRetry" hidden><span>Попробовать ещё раз</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. LESSONS ============ -->
+<section class="section lessons" id="lessons">
+  <div class="container">
+    <svg class="star star--lessons" data-speed="0.15" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+    <p class="section__num reveal"><span>03</span> / как устроены занятия</p>
+    <h2 class="section__title reveal">Что будем делать <mark>на&nbsp;занятиях</mark> и&nbsp;между ними</h2>
+
+    <div class="lessons__top">
+      <div class="lesson-card reveal">
+        <p class="lesson-card__kicker">Один вебинар глазами ученика</p>
+        <ol class="lesson-steps">
+          <li><span>1</span>Разбираемся с единицами измерения — биты, байты, Кбайты.</li>
+          <li><span>2</span>Применяем формулу к изображению и понимаем, откуда она берётся.</li>
+          <li><span>3</span>Решаем экзаменационные задачи и смотрим, что делать, если в условии поменяли числа.</li>
+        </ol>
+        <a class="link" href="https://t.me/dikiysema/296" target="_blank" rel="noopener">Пример вебинара Семёна ↗</a>
+      </div>
+      <figure class="lessons__photo reveal" data-speed="-0.06">
+        <picture>
+          <source srcset="assets/images/semen-laptop.webp" type="image/webp">
+          <img src="assets/images/semen-laptop.jpg" alt="Семён за ноутбуком" width="900" height="895" loading="lazy">
+        </picture>
+        <span class="lessons__live"><i></i>LIVE · вебинар</span>
+      </figure>
+    </div>
+
+    <div class="rhythm">
+      <article class="rhythm__item reveal">
+        <span class="rhythm__when">2 раза<br>в неделю</span>
+        <h3>Вебинары с Семёном</h3>
+        <p>Онлайн-разбор типов заданий ЕГЭ — по одной теме за раз.</p>
+      </article>
+      <article class="rhythm__item reveal">
+        <span class="rhythm__when">1 раз<br>в неделю</span>
+        <h3>Практика с кураторами</h3>
+        <p>Закрепляем тему на задачах, пока она свежая.</p>
+      </article>
+      <article class="rhythm__item reveal">
+        <span class="rhythm__when">Между<br>занятиями</span>
+        <h3>Домашка и чат</h3>
+        <p>Экзаменационные задачи дома. Вопросы — в чат Семёну и кураторам.</p>
+      </article>
+      <article class="rhythm__item reveal">
+        <span class="rhythm__when">1 раз<br>в месяц</span>
+        <h3>Пробник в формате ЕГЭ</h3>
+        <p>Видишь свой результат и какие задания уже решаешь сам.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. SUPPORT ============ -->
+<section class="section support" id="support">
+  <div class="container support__inner">
+    <figure class="support__photo reveal" data-speed="0.07">
+      <picture>
+        <source srcset="assets/images/semen-sweater.webp" type="image/webp">
+        <img src="assets/images/semen-sweater.jpg" alt="Семён улыбается" width="820" height="1047" loading="lazy">
+      </picture>
+    </figure>
+    <div class="support__content">
+      <p class="section__num reveal"><span>04</span> / поддержка</p>
+      <h2 class="section__title reveal">А если все уже поняли, а&nbsp;<mark>я&nbsp;ещё нет?</mark></h2>
+      <p class="support__answer reveal">Можно переспросить. На вебинаре разберём непонятный шаг, а если вопрос появится позже — задай его в чате мне и кураторам.</p>
+
+      <div class="chat reveal" aria-label="Что пишут ученики">
+        <div class="chat__msg">
+          <span class="chat__name">Вадим</span>
+          <p>Если хотя бы один человек в группе не до конца понимал тему, Семён возвращался и разбирал её подробнее.</p>
+        </div>
+        <div class="chat__msg chat__msg--2">
+          <span class="chat__name">Саша</span>
+          <p>Приятная атмосфера на вебинарах и поддержка в трудные моменты.</p>
+        </div>
+        <a class="link" href="https://t.me/otzyvbrayni" target="_blank" rel="noopener">Все отзывы учеников ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. REVIEWS ============ -->
+<section class="section reviews" id="reviews">
+  <div class="container">
+    <p class="section__num reveal"><span>05</span> / результаты</p>
+    <h2 class="section__title reveal">С какими целями приходят ребята и&nbsp;<mark>как сдают экзамен</mark></h2>
+
+    <div class="reviews__grid">
+      <article class="review reveal">
+        <div class="review__score"><b data-count="95">0</b><span>баллов<br>при цели 90+</span></div>
+        <h3 class="review__name">Матвей</h3>
+        <blockquote>«Мне нужно было 90+, а я написал на 95».</blockquote>
+        <p class="review__who">Для тех, кто идёт на высокий балл</p>
+        <a class="link" href="https://t.me/otzyvbrayni" target="_blank" rel="noopener">Прочитать отзыв Матвея ↗</a>
+      </article>
+      <article class="review review--alt reveal">
+        <div class="review__score"><b data-count="70">0</b><span>баллов<br>примерно за 8 месяцев</span></div>
+        <h3 class="review__name">Александр</h3>
+        <blockquote>В начале почти ничего не понимал. Запомнилось, что на вебинарах было весело, а в чате можно было задавать вопросы.</blockquote>
+        <p class="review__who">Для тех, кто начинает со слабой базой</p>
+        <a class="link" href="https://t.me/otzyvbrayni" target="_blank" rel="noopener">Прочитать отзыв Александра ↗</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 7. PROGRAM & PRICE ============ -->
+<section class="section program" id="program">
+  <div class="container">
+    <p class="section__num reveal"><span>06</span> / программа и стоимость</p>
+    <h2 class="section__title reveal"><mark>Что будем изучать</mark> и&nbsp;когда можно присоединиться</h2>
+
+    <div class="program__grid">
+      <div class="program__path reveal">
+        <p class="program__label">Python — по шагам</p>
+        <ol class="path">
+          <li><span>01</span>Установка и первая программа</li>
+          <li><span>02</span>Переменные</li>
+          <li><span>03</span>Условия</li>
+          <li><span>04</span>Циклы</li>
+          <li><span>05</span>Строки</li>
+          <li><span>06</span>Списки</li>
+          <li><span>07</span>Файлы</li>
+          <li class="path__end"><span>→</span>Все типы заданий ЕГЭ</li>
+        </ol>
+      </div>
+
+      <div class="price reveal">
+        <div class="price__glow" aria-hidden="true"></div>
+        <p class="program__label">Онлайн-курс в группе</p>
+        <!-- TODO: цену и период оплаты подтвердить у Семёна -->
+        <p class="price__value">7 500 <span>₽ / месяц</span></p>
+        <ul class="price__list">
+          <li>2 вебинара с Семёном в неделю</li>
+          <li>1 практика с кураторами в неделю</li>
+          <li>Домашние работы с проверкой</li>
+          <li>Чат с Семёном и кураторами</li>
+          <li>Пробник в формате ЕГЭ раз в месяц</li>
+        </ul>
+        <div class="price__note">
+          <b>Группа уже идёт?</b> Не страшно. Напиши, что уже умеешь — подскажу, какую тему сейчас проходим, с чего начать и как догнать пропущенное.
+        </div>
+        <a href="#form" class="btn btn--accent btn--wide" data-goal="lessons"><span>Узнать расписание и записаться</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. FORM ============ -->
+<section class="section lead" id="form">
+  <div class="container lead__inner">
+    <div class="lead__info">
+      <p class="section__num reveal"><span>07</span> / заявка</p>
+      <h2 class="section__title reveal">Давай разберёмся, <mark>с&nbsp;чего тебе начать</mark></h2>
+      <p class="lead__text reveal">Хочешь на занятия или пока есть вопрос? Оставь удобный контакт и сразу напиши, что беспокоит: например, «боюсь Python» или «застрял на 70 баллах».</p>
+      <div class="cheat reveal" data-speed="-0.05">
+        <div class="cheat__cover">
+          <span class="cheat__tag">PDF</span>
+          <b>Шпаргалка<br>по информатике</b>
+          <code>I = K · i<br>2<sup>10</sup> = 1024</code>
+        </div>
+        <p>А пока забирай мою шпаргалку — она скачается сразу после отправки.</p>
+      </div>
+    </div>
+
+    <form class="form reveal" id="leadForm" novalidate>
+      <fieldset class="form__group">
+        <legend>С чем помочь?</legend>
+        <div class="seg" id="goalSeg">
+          <label><input type="radio" name="goal" value="Хочу на занятия" checked><span>Хочу на занятия</span></label>
+          <label><input type="radio" name="goal" value="Есть вопрос"><span>Есть вопрос</span></label>
+          <label><input type="radio" name="goal" value="Только шпаргалка"><span>Только шпаргалка</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="form__group">
+        <legend>Как с тобой связаться?</legend>
+        <div class="seg seg--small" id="contactSeg">
+          <label><input type="radio" name="channel" value="telegram" checked><span>Telegram</span></label>
+          <label><input type="radio" name="channel" value="max"><span>MAX</span></label>
+          <label><input type="radio" name="channel" value="phone"><span>Телефон</span></label>
+        </div>
+        <div class="field">
+          <input type="text" id="contact" name="contact" placeholder="@username" autocomplete="off" required>
+          <span class="field__error" id="contactError">Укажи контакт, чтобы Семён мог ответить</span>
+        </div>
+      </fieldset>
+
+      <div class="form__group">
+        <label class="form__label" for="question">Твой вопрос <small>необязательно</small></label>
+        <div class="field">
+          <textarea id="question" name="question" rows="3" placeholder="Например: хочу 90+, но путаюсь в рекурсии"></textarea>
+        </div>
+      </div>
+
+      <input type="text" name="_honey" class="form__hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <button type="submit" class="btn btn--accent btn--wide" id="submitBtn"><span>Оставить заявку и скачать шпаргалку</span></button>
+      <p class="form__consent">Нажимая кнопку, ты соглашаешься на обработку контакта для ответа на заявку.</p>
+
+      <div class="form__success" id="formSuccess" hidden>
+        <span class="form__check" aria-hidden="true">✓</span>
+        <h3>Готово!</h3>
+        <p id="successText">Заявка у Семёна — он ответит в выбранном мессенджере. Шпаргалка уже скачивается.</p>
+        <a href="assets/files/shpargalka-informatika.pdf" download class="link">Скачать ещё раз ↓</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ 9. FAQ ============ -->
+<section class="section faq" id="faq">
+  <div class="container faq__inner">
+    <div class="faq__head">
+      <p class="section__num reveal"><span>08</span> / вопросы</p>
+      <h2 class="section__title reveal">Что обычно хочется узнать <mark>до&nbsp;записи</mark></h2>
+    </div>
+    <div class="faq__list">
+      <details class="faq__item reveal">
+        <summary>Я ни разу не писал на Python. С чего начать?<i></i></summary>
+        <div class="faq__body"><p>Начни с установки Python и первой программы. Дальше разберём переменные, условия и циклы. Если хочешь присоединиться к текущей группе, напиши, что уже умеешь, — обсудим, с какой темы начать.</p></div>
+      </details>
+      <details class="faq__item reveal">
+        <summary>Это занятия в группе или один на один?<i></i></summary>
+        <div class="faq__body"><p>На этом курсе занимаемся онлайн в группе. Я веду вебинары, кураторы проводят практику, а вопросы можно задавать в нашем чате.</p></div>
+      </details>
+      <details class="faq__item reveal">
+        <summary>Что делать, если дома не получается решить задачу?<i></i></summary>
+        <div class="faq__body"><p>Пришли условие в чат и покажи, на каком шаге остановился. Так мне или куратору будет проще понять, что именно вызывает трудность.</p></div>
+      </details>
+      <details class="faq__item reveal">
+        <summary>Как понять, что я продвигаюсь?<i></i></summary>
+        <div class="faq__body"><p>Раз в месяц пишешь пробник в формате ЕГЭ. Можно сравнить результаты и увидеть, какие задания уже решаешь самостоятельно и к чему стоит вернуться.</p></div>
+      </details>
+      <details class="faq__item reveal">
+        <summary>Можно ли присоединиться, если группа уже начала?<i></i></summary>
+        <!-- TODO: уточнить у Семёна условия входа в текущий набор -->
+        <div class="faq__body"><p>Да. Оставь заявку и напиши, что уже умеешь: я расскажу, какую тему группа проходит сейчас, с чего тебе начать и как догнать пропущенное.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. FINAL CTA ============ -->
+<section class="final" id="final">
+  <div class="final__word" aria-hidden="true" data-speed="0.2">ЕГЭ&nbsp;ЕГЭ&nbsp;ЕГЭ</div>
+  <svg class="star star--final" data-speed="-0.2" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+  <div class="container final__inner">
+    <div class="final__content reveal">
+      <h2>Хочешь готовиться <mark>со&nbsp;мной?</mark></h2>
+      <p>Напиши, сколько баллов хочешь набрать и что сейчас даётся труднее всего. С этого и начнём разговор.</p>
+      <a href="#form" class="btn btn--accent" data-goal="lessons"><span>Хочу на занятия с Семёном</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <figure class="final__photo reveal" data-speed="-0.08">
+      <picture>
+        <source srcset="assets/images/semen-final.webp" type="image/webp">
+        <img src="assets/images/semen-final.jpg" alt="Семён Мошковцев" width="820" height="839" loading="lazy">
+      </picture>
+    </figure>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <a href="#hero" class="logo">
+        <span class="logo__mark">&gt;_</span>
+        <span class="logo__text">Семён Мошковцев · Дикий Сёма<small>Подготовка к ЕГЭ по информатике</small></span>
+      </a>
+    </div>
+    <nav class="footer__links" aria-label="Ссылки">
+      <a href="https://t.me/dikiysema" target="_blank" rel="noopener">Канал</a>
+      <a href="https://t.me/otzyvbrayni" target="_blank" rel="noopener">Отзывы</a>
+      <a href="https://t.me/your_best_tutor" target="_blank" rel="noopener">Контакт для записи</a>
+    </nav>
+  </div>
+  <div class="container footer__bottom">
+    <span>© <span id="year">2026</span> Семён Мошковцев</span>
+    <a href="https://студия-сайтика.рф/?utm_source=client_sites&utm_medium=referral&utm_campaign=footer" target="_blank" rel="noopener" class="footer__credit">Сайт разработан в студии Сайтика</a>
+  </div>
+</footer>
+
+<!-- ============ COOKIE ============ -->
+<div class="cookie" id="cookie" role="dialog" aria-live="polite" aria-label="Использование cookie" hidden>
+  <span class="cookie__icon" aria-hidden="true">🍪</span>
+  <p>Сайт использует cookie, чтобы всё работало корректно и было удобно. Оставаясь здесь, ты соглашаешься с этим.</p>
+  <button class="btn btn--accent btn--sm" id="cookieOk"><span>Понятно</span></button>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/quiz.js" defer></script>
+<script src="assets/js/form.js" defer></script>
+</body>
+</html>

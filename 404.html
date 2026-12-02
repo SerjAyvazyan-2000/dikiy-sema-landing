@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Страница не найдена — Дикий Сёма</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0a0a0a">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;900&family=Onest:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .e404{min-height:100svh;display:grid;place-items:center;padding:32px var(--pad);position:relative;overflow:hidden;text-align:center}
+    .e404::before{content:"";position:absolute;width:70vmin;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(255,212,0,.22),transparent 65%);left:50%;top:50%;translate:-50% -50%}
+    .e404__inner{position:relative;max-width:620px}
+    .e404__code{font-family:var(--f-display);font-weight:900;font-size:clamp(7rem,30vw,15rem);line-height:.85;letter-spacing:-.06em}
+    .e404__code span{color:var(--y)}
+    .e404__term{margin:28px auto 0;max-width:460px;text-align:left;padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line);font-family:var(--f-mono);font-size:14px;line-height:1.7;color:#cfcec8}
+    .e404__term b{color:var(--y)}
+    .e404 h1{margin-top:28px;font-family:var(--f-display);font-weight:700;font-size:clamp(1.3rem,3.5vw,2rem);letter-spacing:-.02em}
+    .e404 p{margin-top:12px;color:var(--muted)}
+    .e404 .btn{margin-top:30px}
+    .e404 .star{width:70px;right:12%;top:14%;animation:spin 16s linear infinite}
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="star" viewBox="0 0 100 100"><path d="M43 0h14l-2 37 32-20 7 12-33 17 33 17-7 12-32-20 2 37H43l2-37-32 20-7-12 33-17L6 29l7-12 32 20z" fill="currentColor"/></symbol></svg>
+  <main class="e404">
+    <svg class="star" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
+    <div class="e404__inner">
+      <div class="e404__code">4<span>0</span>4</div>
+      <div class="e404__term">&gt;&gt;&gt; open("page.html")<br><b>FileNotFoundError:</b> такой страницы нет</div>
+      <h1>Похоже, тут ошибка в условии</h1>
+      <p>Страница переехала или её никогда не было. Зато задача на главной точно на месте.</p>
+      <a href="index.html" class="btn btn--accent"><span>На главную</span></a>
+    </div>
+  </main>
+</body>
+</html>

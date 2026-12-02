@@ -1,0 +1,172 @@
+/* ============ BASE: переменные, сброс, типографика, кнопки ============ */
+:root {
+  --bg: #0a0a0a;
+  --bg-2: #111111;
+  --card: #171717;
+  --card-2: #1f1f1f;
+  --line: rgba(255, 255, 255, .1);
+  --line-2: rgba(255, 255, 255, .18);
+  --text: #f6f5f0;
+  --muted: #a6a59f;
+  --y: #ffd400;
+  --y-2: #ffe459;
+  --y-soft: rgba(255, 212, 0, .14);
+  --light: #f4f2ec;
+  --light-2: #e8e5dc;
+  --ink: #0a0a0a;
+  --ink-muted: #55534d;
+
+  --f-display: "Unbounded", "Arial Black", system-ui, sans-serif;
+  --f-body: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  --r-sm: 12px;
+  --r: 22px;
+  --r-lg: 36px;
+  --r-xl: 56px;
+  --header-h: 84px;
+  --container: 1240px;
+  --pad: clamp(16px, 4vw, 40px);
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 12px);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--f-body);
+  font-size: clamp(16px, 1.05vw, 17.5px);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+body.is-locked { overflow: hidden; }
+
+img, picture, svg { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; text-decoration: none; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+
+[hidden] { display: none !important; }
+
+::selection { background: var(--y); color: var(--ink); }
+
+:focus-visible { outline: 2px solid var(--y); outline-offset: 3px; border-radius: 6px; }
+
+.skip {
+  position: fixed; left: 12px; top: -60px; z-index: 300;
+  background: var(--y); color: var(--ink); padding: 10px 16px; border-radius: 10px; font-weight: 600;
+}
+.skip:focus { top: 12px; }
+
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--pad); }
+
+mark {
+  background: var(--y);
+  color: var(--ink);
+  padding: 0 .18em;
+  border-radius: .18em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* ---------- секции ---------- */
+.section { position: relative; padding-block: clamp(80px, 11vw, 150px); }
+
+.section__num {
+  font-family: var(--f-mono);
+  font-size: 13px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 10px;
+}
+.section__num span {
+  display: inline-grid; place-items: center;
+  min-width: 38px; height: 26px; padding-inline: 8px;
+  border-radius: 99px;
+  background: var(--y); color: var(--ink);
+  font-weight: 700;
+}
+
+.section__title {
+  font-family: var(--f-display);
+  font-weight: 800;
+  font-size: clamp(1.75rem, 4.2vw, 3.4rem);
+  line-height: 1.12;
+  letter-spacing: -.025em;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+.link {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-weight: 600;
+  color: var(--y);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  transition: background-size .35s var(--ease), color .3s;
+  padding-bottom: 2px;
+}
+.link:hover { background-size: 100% 1.5px; color: var(--y-2); }
+
+/* ---------- кнопки: ховер без сдвигов и прыжков ---------- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 58px;
+  padding: 0 30px;
+  border-radius: 99px;
+  border: 1.5px solid transparent;
+  font-family: var(--f-body);
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: nowrap;
+  transition: color .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease), background-color .4s var(--ease);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn::before {
+  content: "";
+  position: absolute; inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform .5s var(--ease);
+}
+.btn:hover::before, .btn:focus-visible::before { transform: scaleX(1); transform-origin: left center; }
+.btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+.btn--accent { background: var(--y); color: var(--ink); }
+.btn--accent::before { background: var(--text); }
+.btn--accent:hover { box-shadow: 0 0 0 6px var(--y-soft), 0 18px 40px -16px rgba(255, 212, 0, .55); }
+
+.btn--ghost { color: var(--text); border-color: var(--line-2); }
+.btn--ghost::before { background: var(--y); }
+.btn--ghost:hover { color: var(--ink); border-color: var(--y); }
+
+.btn--sm { min-height: 46px; padding: 0 22px; font-size: 15px; }
+.btn--wide { width: 100%; white-space: normal; }
+
+@media (max-width: 480px) {
+  .btn { min-height: 56px; padding: 0 24px; font-size: 15.5px; }
+}

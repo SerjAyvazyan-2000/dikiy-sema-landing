@@ -1,0 +1,41 @@
+/* ============ АНИМАЦИИ ============ */
+/* reveal использует свойство translate, параллакс — transform: они не конфликтуют */
+.js .reveal {
+  opacity: 0;
+  translate: 0 44px;
+  transition: opacity .9s var(--ease), translate 1s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+.js .reveal.is-in { opacity: 1; translate: 0 0; }
+
+.js .hero__title .line { opacity: 0; translate: 0 60%; clip-path: inset(0 0 100% 0); transition: opacity .8s var(--ease), translate 1s var(--ease), clip-path 1s var(--ease); }
+.js .hero__title.is-in .line { opacity: 1; translate: 0 0; clip-path: inset(-10% -5% -20% -5%); }
+.js .hero__title.is-in .line:nth-child(2) { transition-delay: .12s; }
+.js .hero__title.is-in .line:nth-child(3) { transition-delay: .24s; }
+
+.js .hero__photo { clip-path: inset(100% 0 0 0 round 999px 999px 36px 36px); transition: clip-path 1.4s var(--ease) .2s; }
+.js .hero.is-ready .hero__photo { clip-path: inset(0 0 0 0 round 999px 999px 36px 36px); }
+.js .chip { opacity: 0; scale: .8; transition: opacity .7s var(--ease), scale .8s var(--ease); }
+.js .hero.is-ready .chip { opacity: 1; scale: 1; }
+.js .hero.is-ready .chip--score { transition-delay: .8s; }
+.js .hero.is-ready .chip--code { transition-delay: 1s; }
+.js .hero.is-ready .chip--tag { transition-delay: 1.15s; }
+
+[data-speed] { will-change: transform; }
+
+@keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes spin { to { rotate: 360deg; } }
+@keyframes scrollDot { 0% { opacity: 0; translate: 0 0; } 30% { opacity: 1; } 100% { opacity: 0; translate: 0 14px; } }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+@keyframes popIn { from { opacity: 0; scale: .96; } to { opacity: 1; scale: 1; } }
+@keyframes fadeDown { from { opacity: 0; translate: 0 -8px; } to { opacity: 1; translate: 0 0; } }
+@keyframes cookieIn { from { opacity: 0; translate: -50% 30px; } to { opacity: 1; translate: -50% 0; } }
+@keyframes cookieOut { to { opacity: 0; translate: -50% 30px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .js .reveal, .js .hero__title .line, .js .chip { opacity: 1; translate: none; scale: none; clip-path: none; }
+  .js .hero__photo { clip-path: none; }
+  [data-speed] { transform: none !important; }
+}

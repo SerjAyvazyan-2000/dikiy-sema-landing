@@ -1,0 +1,145 @@
+/* ============ Дикий Сёма — основной скрипт ============ */
+(() => {
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- шапка ---------- */
+  const header = $('#header');
+  const onScrollHeader = () => header.classList.toggle('is-scrolled', window.scrollY > 30);
+  onScrollHeader();
+
+  /* ---------- мобильное меню ---------- */
+  const burger = $('#burger');
+  const menu = $('#menu');
+  const setMenu = (open) => {
+    menu.classList.toggle('is-open', open);
+    menu.setAttribute('aria-hidden', String(!open));
+    burger.setAttribute('aria-expanded', String(open));
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    document.body.classList.toggle('is-locked', open);
+  };
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('is-open')));
+  $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('is-open')) setMenu(false); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 1020 && menu.classList.contains('is-open')) setMenu(false); });
+
+  /* ---------- кнопки, которые сразу выбирают «Хочу на занятия» ---------- */
+  $$('[data-goal="lessons"]').forEach((a) => a.addEventListener('click', () => {
+    const r = $('input[name="goal"][value="Хочу на занятия"]');
+    if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+  }));
+
+  /* ---------- появление блоков ---------- */
+  const hero = $('.hero');
+  requestAnimationFrame(() => setTimeout(() => hero.classList.add('is-ready'), 60));
+
+  const revealEls = $$('.reveal');
+  // лёгкая «лесенка» для соседних элементов
+  revealEls.forEach((el) => {
+    const sibs = [...el.parentElement.children].filter((c) => c.classList.contains('reveal'));
+    const i = sibs.indexOf(el);
+    if (i > 0) el.style.setProperty('--d', `${Math.min(i, 5) * 0.08}s`);
+  });
+
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-in'));
+  }
+
+  /* ---------- счётчики ---------- */
+  const counters = $$('[data-count]');
+  const runCounter = (el) => {
+    const end = parseFloat(el.dataset.count);
+    const dec = parseInt(el.dataset.decimals || '0', 10);
+    const plus = el.dataset.plus || '';
+    const fmt = (v) => v.toFixed(dec).replace('.', ',') + plus;
+    if (reduceMotion) { el.textContent = fmt(end); return; }
+    const dur = 1600; const t0 = performance.now();
+    const tick = (t) => {
+      const p = Math.min((t - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 4);
+      el.textContent = fmt(end * eased);
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  if ('IntersectionObserver' in window) {
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { runCounter(en.target); cio.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    counters.forEach((c) => cio.observe(c));
+  } else counters.forEach(runCounter);
+
+  /* ---------- параллакс ---------- */
+  const pEls = $$('[data-speed]');
+  let pData = [];
+  const measure = () => {
+    const sy = window.scrollY;
+    pData = pEls.map((el) => {
+      el.style.transform = '';
+      const r = el.getBoundingClientRect();
+      return { el, speed: parseFloat(el.dataset.speed) || 0, center: r.top + sy + r.height / 2 };
+    });
+  };
+  const parallax = () => {
+    const vh = window.innerHeight;
+    const sy = window.scrollY;
+    const k = window.innerWidth < 768 ? 0.5 : 1;
+    pData.forEach((d) => {
+      const dist = d.center - (sy + vh / 2);
+      if (Math.abs(dist) > vh * 1.6) return;
+      d.el.style.transform = `translate3d(0, ${(-dist * d.speed * k).toFixed(1)}px, 0)`;
+    });
+  };
+
+  /* ---------- активный пункт меню ---------- */
+  const navLinks = $$('.nav a');
+  const sections = navLinks.map((a) => $(a.getAttribute('href'))).filter(Boolean);
+  const activeNav = () => {
+    const y = window.scrollY + window.innerHeight * 0.35;
+    let cur = null;
+    sections.forEach((s) => { if (s.getBoundingClientRect().top + window.scrollY <= y) cur = s; });
+    navLinks.forEach((a) => a.classList.toggle('is-active', cur && a.getAttribute('href') === `#${cur.id}`));
+  };
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      onScrollHeader();
+      if (!reduceMotion) parallax();
+      activeNav();
+      ticking = false;
+    });
+  };
+
+  const init = () => { if (!reduceMotion) { measure(); parallax(); } activeNav(); };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  let rT;
+  window.addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(init, 150); });
+  window.addEventListener('load', init);
+  init();
+
+  /* ---------- cookie ---------- */
+  const cookie = $('#cookie');
+  const KEY = 'sema_cookie_ok';
+  let accepted = false;
+  try { accepted = localStorage.getItem(KEY) === '1'; } catch (e) { /* storage недоступен */ }
+  if (!accepted) setTimeout(() => { cookie.hidden = false; }, 1400);
+  $('#cookieOk').addEventListener('click', () => {
+    try { localStorage.setItem(KEY, '1'); } catch (e) { /* ignore */ }
+    cookie.classList.add('is-leaving');
+    setTimeout(() => { cookie.hidden = true; }, 450);
+  });
+
+  /* ---------- год в подвале ---------- */
+  const y = $('#year'); if (y) y.textContent = new Date().getFullYear();
+})();
