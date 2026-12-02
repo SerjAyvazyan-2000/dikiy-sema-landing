@@ -251,30 +251,105 @@
 }
 
 /* ---------- 05 отзывы ---------- */
-.reviews__grid { margin-top: clamp(28px, 3vw, 44px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.review {
-  display: flex; flex-direction: column;
-  padding: clamp(24px, 3vw, 40px);
+.reviews__head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 32px; }
+.reviews__head .btn { flex-shrink: 0; }
+
+.scores {
+  margin-top: clamp(28px, 3vw, 44px);
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
   border-radius: var(--r-lg);
-  background: var(--card); border: 1px solid var(--line);
+  background: var(--card);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.scores li { display: flex; align-items: center; gap: 14px; padding: clamp(18px, 2vw, 28px) clamp(16px, 2vw, 30px); }
+.scores li + li { border-left: 1px solid var(--line); }
+.scores li:first-child { background: var(--y); color: var(--ink); }
+.scores b { font-family: var(--f-display); font-weight: 900; font-size: clamp(2.2rem, 4vw, 3.4rem); line-height: .9; letter-spacing: -.05em; color: var(--y); }
+.scores li:first-child b { color: var(--ink); }
+.scores span { font-size: 13.5px; line-height: 1.35; color: var(--muted); }
+.scores li:first-child span { color: rgba(10, 10, 10, .7); font-weight: 600; }
+
+.wall { margin-top: 16px; columns: 3 300px; column-gap: 16px; }
+.rv {
+  position: relative;
+  display: inline-block; width: 100%;
+  break-inside: avoid;
+  margin-bottom: 16px;
+  padding: 24px 24px 22px;
+  border-radius: var(--r-lg);
+  background: var(--card);
+  border: 1px solid var(--line);
   transition: border-color .4s;
 }
-.review:hover { border-color: var(--y); }
-.review--alt { background: var(--light); color: var(--ink); border-color: var(--light); }
-.review--alt:hover { border-color: var(--y); }
-.review__score { display: flex; align-items: flex-end; gap: 14px; }
-.review__score b { font-family: var(--f-display); font-weight: 900; font-size: clamp(4rem, 8vw, 6.5rem); line-height: .82; letter-spacing: -.05em; color: var(--y); }
-.review--alt .review__score b { color: var(--ink); text-shadow: 4px 4px 0 var(--y); }
-.review__score span { font-size: 14px; line-height: 1.35; color: var(--muted); padding-bottom: 4px; }
-.review--alt .review__score span { color: var(--ink-muted); }
-.review__name { margin-top: 28px; font-family: var(--f-display); font-weight: 700; font-size: 1.4rem; }
-.review blockquote { margin-top: 10px; font-size: clamp(16px, 1.3vw, 18px); line-height: 1.55; }
-.review__who { margin-top: 18px; font-size: 13px; font-family: var(--f-mono); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-.review .link { margin-top: auto; padding-top: 22px; }
-.review--alt .link { color: var(--ink); }
+.rv:hover { border-color: rgba(255, 212, 0, .55); }
+.rv::after {
+  content: "\201D";
+  position: absolute; right: 22px; bottom: -14px;
+  font-family: var(--f-display); font-weight: 900; font-size: 120px; line-height: 1;
+  color: var(--y); opacity: .08;
+  pointer-events: none;
+}
+.rv--hot { border-color: rgba(255, 212, 0, .45); background: linear-gradient(160deg, #221f10, var(--card) 55%); }
+.rv--light { background: var(--light); color: var(--ink); border-color: var(--light); }
+.rv--light::after { color: var(--ink); opacity: .06; }
+.rv--chat { border-radius: var(--r-lg) var(--r-lg) var(--r-lg) 8px; }
 
-@media (max-width: 760px) {
-  .reviews__grid { grid-template-columns: 1fr; }
+.rv__head { display: flex; align-items: center; gap: 12px; }
+.rv__ava {
+  display: grid; place-items: center;
+  width: 44px; height: 44px; flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--y); color: var(--ink);
+  font-family: var(--f-display); font-weight: 800; font-size: 17px;
+}
+.rv--light .rv__ava { background: var(--ink); color: var(--y); }
+.rv__who { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+.rv__who b { font-size: 16px; }
+.rv__who small { font-size: 13px; color: var(--muted); }
+.rv--light .rv__who small { color: var(--ink-muted); }
+.rv__score {
+  margin-left: auto; flex-shrink: 0;
+  display: inline-flex; align-items: center; justify-content: center; white-space: nowrap;
+  min-width: 56px; height: 40px; padding-inline: 12px;
+  border-radius: 99px;
+  border: 1.5px solid var(--y);
+  color: var(--y);
+  font-family: var(--f-display); font-weight: 800; font-size: 17px; letter-spacing: -.02em;
+}
+.rv__score--max { background: var(--y); color: var(--ink); }
+.rv__score--grade::after { content: "ка"; font-family: var(--f-body); font-size: 12px; font-weight: 600; margin-left: 2px; }
+
+.rv__text { position: relative; margin-top: 18px; font-size: 15.5px; line-height: 1.6; color: #dcdbd5; overflow: hidden; transition: max-height .55s var(--ease); }
+.rv--light .rv__text { color: #2c2a25; }
+.rv__text p + p { margin-top: 10px; }
+.rv.is-clamped .rv__text { -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.rv.is-open .rv__text { -webkit-mask-image: none; mask-image: none; }
+
+.rv__more {
+  position: relative; z-index: 1;
+  margin-top: 14px;
+  display: inline-flex; align-items: center; gap: 8px;
+  font-weight: 700; font-size: 14.5px; color: var(--y);
+  transition: color .3s;
+}
+.rv__more::after { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; rotate: 45deg; translate: 0 -2px; transition: rotate .4s var(--ease), translate .4s var(--ease); }
+.rv.is-open .rv__more::after { rotate: -135deg; translate: 0 2px; }
+.rv__more:hover { color: var(--y-2); }
+.rv--light .rv__more { color: var(--ink); }
+.rv__more[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  .scores { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .scores li:nth-child(3) { border-left: 0; }
+  .scores li:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 560px) {
+  .reviews__head .btn { width: 100%; }
+  .scores li { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .scores span { font-size: 12.5px; }
+  .rv { padding: 20px 18px 18px; }
+  .rv__text { font-size: 15px; }
 }
 
 /* ---------- 06 программа и цена ---------- */

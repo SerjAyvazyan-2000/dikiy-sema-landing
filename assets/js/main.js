@@ -128,6 +128,43 @@
   window.addEventListener('load', init);
   init();
 
+  /* ---------- отзывы: «Читать полностью» ---------- */
+  const CLAMP = 190;
+  const reviews = $$('.rv');
+  const setupReviews = () => {
+    reviews.forEach((rv) => {
+      const text = $('.rv__text', rv);
+      const btn = $('.rv__more', rv);
+      if (!btn) return;
+      if (rv.classList.contains('is-open')) { text.style.maxHeight = `${text.scrollHeight}px`; return; }
+      const long = text.scrollHeight > CLAMP + 40;
+      btn.hidden = !long;
+      rv.classList.toggle('is-clamped', long);
+      text.style.maxHeight = long ? `${CLAMP}px` : '';
+    });
+  };
+  reviews.forEach((rv) => {
+    const btn = $('.rv__more', rv);
+    if (!btn) return;
+    btn.addEventListener('click', () => {
+      const text = $('.rv__text', rv);
+      const open = !rv.classList.contains('is-open');
+      rv.classList.toggle('is-open', open);
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Свернуть' : 'Читать полностью';
+      text.style.maxHeight = `${open ? text.scrollHeight : CLAMP}px`;
+      if (!open) {
+        const top = rv.getBoundingClientRect().top;
+        if (top < 0) window.scrollBy({ top: top - 110, behavior: 'smooth' });
+      }
+      setTimeout(init, 600);
+    });
+  });
+  setupReviews();
+  window.addEventListener('resize', setupReviews);
+  window.addEventListener('load', setupReviews);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setupReviews);
+
   /* ---------- FAQ: плавное открытие и закрытие ---------- */
   const EASE = 'cubic-bezier(.22, 1, .36, 1)';
   $$('.faq__item').forEach((d) => {
