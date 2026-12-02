@@ -128,6 +128,32 @@
   window.addEventListener('load', init);
   init();
 
+  /* ---------- FAQ: плавное открытие и закрытие ---------- */
+  const EASE = 'cubic-bezier(.22, 1, .36, 1)';
+  $$('.faq__item').forEach((d) => {
+    const sum = $('summary', d);
+    const body = $('.faq__body', d);
+    let anim = null;
+    sum.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (reduceMotion) { d.open = !d.open; return; }
+      const from = body.getBoundingClientRect().height;
+      if (anim) { anim.cancel(); anim = null; }
+      const closing = d.open && !d.classList.contains('is-closing');
+      if (!closing) {
+        d.classList.remove('is-closing');
+        d.open = true;
+        const to = body.scrollHeight;
+        anim = body.animate([{ height: `${d.open && from ? from : 0}px`, opacity: from ? 1 : 0 }, { height: `${to}px`, opacity: 1 }], { duration: 500, easing: EASE });
+        anim.onfinish = () => { anim = null; };
+      } else {
+        d.classList.add('is-closing');
+        anim = body.animate([{ height: `${from}px`, opacity: 1 }, { height: '0px', opacity: 0 }], { duration: 420, easing: EASE });
+        anim.onfinish = () => { d.open = false; d.classList.remove('is-closing'); anim = null; };
+      }
+    });
+  });
+
   /* ---------- cookie ---------- */
   const cookie = $('#cookie');
   const KEY = 'sema_cookie_ok';
