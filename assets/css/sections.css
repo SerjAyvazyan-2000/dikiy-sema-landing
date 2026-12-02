@@ -3,8 +3,8 @@
 /* ---------- бегущая строка ---------- */
 .marquee {
   position: relative;
-  margin-top: clamp(40px, 6vw, 70px);
-  padding-block: 20px;
+  margin-top: clamp(28px, 3vw, 44px);
+  padding-block: 18px;
   border-block: 1px solid var(--line);
   overflow: hidden;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
@@ -16,7 +16,7 @@
 
 /* ---------- 01 about ---------- */
 .about__grid {
-  margin-top: clamp(40px, 6vw, 72px);
+  margin-top: clamp(28px, 3vw, 44px);
   display: grid;
   grid-template-columns: .8fr 1.5fr .9fr;
   gap: clamp(20px, 3vw, 44px);
@@ -171,9 +171,9 @@
 }
 
 /* ---------- 03 занятия ---------- */
-.lessons { background: var(--bg-2); border-radius: var(--r-xl); margin-inline: clamp(0px, 1.2vw, 16px); overflow: hidden; }
+.lessons { background: var(--bg-2); border-radius: var(--r-xl); margin-inline: clamp(0px, 1.2vw, 16px); margin-block: clamp(16px, 2vw, 32px); overflow: hidden; }
 .star--lessons { width: clamp(50px, 6vw, 90px); right: 6%; top: clamp(60px, 9vw, 120px); animation: spin 20s linear infinite reverse; }
-.lessons__top { margin-top: clamp(36px, 5vw, 60px); display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
+.lessons__top { margin-top: clamp(28px, 3vw, 44px); display: grid; grid-template-columns: 1.1fr .9fr; gap: 16px; }
 .lesson-card { padding: clamp(24px, 3vw, 40px); border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--line); }
 .lesson-card__kicker { font-family: var(--f-display); font-weight: 700; font-size: clamp(1.15rem, 1.8vw, 1.5rem); letter-spacing: -.02em; }
 .lesson-steps { margin-block: 24px 22px; display: grid; gap: 10px; }
@@ -251,7 +251,7 @@
 }
 
 /* ---------- 05 отзывы ---------- */
-.reviews__grid { margin-top: clamp(36px, 5vw, 60px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.reviews__grid { margin-top: clamp(28px, 3vw, 44px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .review {
   display: flex; flex-direction: column;
   padding: clamp(24px, 3vw, 40px);
@@ -278,7 +278,7 @@
 }
 
 /* ---------- 06 программа и цена ---------- */
-.program__grid { margin-top: clamp(36px, 5vw, 60px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
+.program__grid { margin-top: clamp(28px, 3vw, 44px); display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: stretch; }
 .program__label { font-family: var(--f-mono); font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--y); }
 .program__path { padding: clamp(24px, 3vw, 40px); border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--line); }
 .path { position: relative; margin-top: 22px; display: grid; gap: 8px; }
@@ -438,7 +438,7 @@
 }
 
 /* ---------- финальный призыв ---------- */
-.final { position: relative; overflow: hidden; padding-top: clamp(70px, 9vw, 120px); }
+.final { position: relative; overflow: hidden; padding-top: clamp(40px, 5vw, 80px); }
 .final__word {
   position: absolute; left: 0; top: 10%;
   font-family: var(--f-display); font-weight: 900; font-size: clamp(6rem, 20vw, 18rem); line-height: 1; white-space: nowrap; letter-spacing: -.05em;
@@ -447,7 +447,7 @@
 }
 .star--final { width: clamp(60px, 8vw, 110px); left: 54%; top: 4%; z-index: 2; animation: spin 16s linear infinite; }
 .final__inner { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: 30px; align-items: end; }
-.final__content { padding-bottom: clamp(50px, 8vw, 110px); }
+.final__content { padding-bottom: clamp(40px, 5vw, 80px); }
 .final__content h2 { font-family: var(--f-display); font-weight: 800; font-size: clamp(2rem, 5vw, 4rem); line-height: 1.06; letter-spacing: -.035em; }
 .final__content p { margin-top: 20px; max-width: 44ch; font-size: clamp(16px, 1.3vw, 19px); color: #d6d5cf; }
 .final__content .btn { margin-top: 32px; }

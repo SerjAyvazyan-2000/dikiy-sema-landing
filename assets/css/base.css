@@ -83,7 +83,7 @@ mark {
 }
 
 /* ---------- секции ---------- */
-.section { position: relative; padding-block: clamp(80px, 11vw, 150px); }
+.section { position: relative; padding-block: clamp(48px, 5vw, 84px); }
 
 .section__num {
   font-family: var(--f-mono);
@@ -91,7 +91,7 @@ mark {
   letter-spacing: .04em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
   display: flex; align-items: center; gap: 10px;
 }
 .section__num span {
