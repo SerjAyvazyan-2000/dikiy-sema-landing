@@ -157,8 +157,8 @@ mark {
 .btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
 .btn--accent { background: var(--y); color: #fff; }
-.btn--accent::before { background: var(--text); }
-.btn--accent:hover { color: var(--ink); box-shadow: 0 0 0 6px var(--y-soft), 0 18px 40px -16px rgba(56, 182, 255, .55); }
+.btn--accent::before { background: #0b5fc4; }
+.btn--accent:hover { color: #fff; box-shadow: 0 0 0 6px var(--y-soft), 0 18px 40px -16px rgba(56, 182, 255, .55); }
 
 .btn--ghost { color: var(--text); border-color: var(--line-2); }
 .btn--ghost::before { background: var(--y); }

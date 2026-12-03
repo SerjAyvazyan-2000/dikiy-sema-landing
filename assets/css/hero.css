@@ -86,9 +86,9 @@
 .hero__actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
 .hero .btn--ghost { color: var(--ink); border-color: rgba(10, 10, 10, .22); }
 .hero .btn--ghost::before { background: var(--ink); }
-.hero .btn--ghost:hover { color: var(--y); border-color: var(--ink); }
+.hero .btn--ghost:hover { color: #fff; border-color: var(--ink); }
 .hero .btn--accent::before { background: var(--ink); }
-.hero .btn--accent:hover { color: var(--y); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .5); }
+.hero .btn--accent:hover { color: #fff; box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .5); }
 
 .hero__facts {
   margin-top: 36px;

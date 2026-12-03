@@ -75,7 +75,7 @@
   transition: background-color .35s, color .35s;
 }
 .about__next span { display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; background: var(--ink); color: var(--y); transition: background-color .35s, color .35s; }
-.about__next:hover { background: var(--text); color: var(--ink); }
+.about__next:hover { background: #0b5fc4; color: #fff; }
 
 @media (max-width: 1000px) {
   .about__grid { grid-template-columns: 1fr 1fr; grid-template-areas: "then now" "story story"; }
@@ -138,7 +138,7 @@
 }
 .quiz__opt::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--ink); transform: scaleY(0); transform-origin: bottom; transition: transform .45s var(--ease); }
 .quiz__opt:hover:not(:disabled)::before { transform: scaleY(1); }
-.quiz__opt:hover:not(:disabled) { color: var(--y); border-color: var(--ink); }
+.quiz__opt:hover:not(:disabled) { color: #fff; border-color: var(--ink); }
 .quiz__opt:disabled { cursor: default; }
 .quiz__opt.is-wrong { color: #7d8ba0; border-color: rgba(10, 10, 10, .1); background: var(--light-2); text-decoration: line-through; text-decoration-thickness: 2px; }
 .quiz__opt.is-right { background: var(--y); border-color: var(--y); color: #fff; }
@@ -160,7 +160,7 @@
 .grid-demo__arrow { font-size: 24px; font-weight: 700; }
 .quiz__retry { margin-top: 16px; color: var(--ink); border-color: rgba(10, 10, 10, .2); }
 .quiz__retry::before { background: var(--ink); }
-.quiz__retry:hover { color: var(--y); border-color: var(--ink); }
+.quiz__retry:hover { color: #fff; border-color: var(--ink); }
 
 @media (max-width: 900px) {
   .task__inner { grid-template-columns: 1fr; }
