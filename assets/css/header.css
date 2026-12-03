@@ -30,7 +30,7 @@
   display: grid; place-items: center;
   width: 42px; height: 42px;
   border-radius: 50%;
-  background: var(--y); color: var(--ink);
+  background: var(--y); color: #fff;
   font-family: var(--f-mono); font-weight: 700; font-size: 15px;
 }
 .logo__text {
@@ -49,7 +49,7 @@
   transition: color .3s, background-color .3s;
 }
 .nav a:hover { color: var(--text); background: rgba(255, 255, 255, .07); }
-.nav a.is-active { color: var(--ink); background: var(--y); }
+.nav a.is-active { color: #fff; background: var(--y); }
 
 .header__cta { flex-shrink: 0; }
 
@@ -64,7 +64,7 @@
 }
 .burger span {
   position: absolute; left: 14px; right: 14px; height: 2px;
-  background: var(--ink); border-radius: 2px;
+  background: #fff; border-radius: 2px;
   transition: transform .45s var(--ease), opacity .3s, top .45s var(--ease);
 }
 .burger span:nth-child(1) { top: 17px; }
@@ -157,6 +157,6 @@
   font-size: 14px; font-weight: 500; color: #cfd9e6;
   transition: color .3s, border-color .3s, background-color .3s;
 }
-.menu__links a:hover { color: var(--ink); background: var(--y); border-color: var(--y); }
+.menu__links a:hover { color: #fff; background: var(--y); border-color: var(--y); }
 
 @media (min-width: 1021px) { .menu { display: none; } }

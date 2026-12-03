@@ -155,14 +155,19 @@
   border: 1px solid rgba(10, 10, 10, .08);
   font-family: var(--f-mono); font-size: 13.5px; line-height: 1.55; color: var(--ink);
 }
+.typer { display: block; min-width: 21ch; min-height: 4.65em; white-space: nowrap; }
+.typer .s { color: #0f8a5f; }
+.typer .c { color: #7d8ba0; }
+.typer__caret { display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: -2px; background: var(--y); animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
 .chip--code b { color: #1565c0; font-weight: 700; }
-.chip--code i { font-style: normal; background: var(--y); padding: 0 4px; border-radius: 4px; }
+.chip--code i { font-style: normal; background: var(--y); color: #fff; padding: 0 4px; border-radius: 4px; }
 
 .chip--tag {
   left: -6%; bottom: 9%;
   padding: 12px 18px;
   border-radius: 99px;
-  background: var(--y); color: var(--ink);
+  background: var(--y); color: #fff;
   font-weight: 700; font-size: 15px;
 }
 

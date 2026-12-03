@@ -191,6 +191,44 @@
     });
   });
 
+  /* ---------- печатающийся код в первом экране ---------- */
+  const typer = $('#typer');
+  if (typer && !reduceMotion) {
+    const out = $('.typer__out', typer);
+    // [текст, тип]: k — ключевое слово, n — число, s — строка, c — комментарий, '' — обычный
+    const SNIPPETS = [
+      [['for', 'k'], [' i ', ''], ['in', 'k'], [' range(', ''], ['100', 'n'], ['):\n  solve(task)', '']],
+      [['score', ''], [' = ', ''], ['100', 'n'], ['\n', ''], ['if', 'k'], [' score == ', ''], ['100', 'n'], [':\n  print(', ''], ['"ЕГЭ сдан!"', 's'], [')', '']],
+      [['x', ''], [' = int(', ''], ["'1011'", 's'], [', ', ''], ['2', 'n'], [')\n', ''], ['print', 'k'], ['(x)  ', ''], ['# 11', 'c']]
+    ];
+    const TAG = { k: 'b', n: 'i', s: 'span class="s"', c: 'span class="c"' };
+    const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/ /g, '&nbsp;').replace(/\n/g, '<br>');
+    const total = (sn) => sn.reduce((a, [t]) => a + t.length, 0);
+    const render = (sn, n) => {
+      let html = ''; let left = n;
+      for (const [t, k] of sn) {
+        if (left <= 0) break;
+        const part = esc(t.slice(0, left)); left -= t.length;
+        html += k ? `<${TAG[k]}>${part}</${TAG[k].split(' ')[0]}>` : part;
+      }
+      out.innerHTML = html;
+    };
+    let si = 0; let n = total(SNIPPETS[0]); let dir = -1;
+    const step = () => {
+      const sn = SNIPPETS[si]; const max = total(sn);
+      if (dir === 1) {
+        n += 1; render(sn, n);
+        if (n >= max) { dir = -1; return setTimeout(step, 2200); }
+        const ch = sn.map(([t]) => t).join('')[n - 1];
+        return setTimeout(step, ch === '\n' ? 260 : 45 + Math.random() * 70);
+      }
+      n -= 1; render(sn, n);
+      if (n <= 0) { si = (si + 1) % SNIPPETS.length; dir = 1; return setTimeout(step, 400); }
+      return setTimeout(step, 22);
+    };
+    setTimeout(step, 3200);
+  }
+
   /* ---------- cookie ---------- */
   const cookie = $('#cookie');
   const KEY = 'sema_cookie_ok';
