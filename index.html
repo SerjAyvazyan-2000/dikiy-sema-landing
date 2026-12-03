@@ -33,6 +33,7 @@
 
     <nav class="nav" aria-label="Основное меню">
       <a href="#about">Обо мне</a>
+      <a href="#task">Задача</a>
       <a href="#lessons">Занятия</a>
       <a href="#reviews">Отзывы</a>
       <a href="#program">Программа и цена</a>
@@ -55,10 +56,11 @@
   </div>
   <nav class="menu__nav" aria-label="Мобильное меню">
     <a href="#about"><i>01</i>Обо мне</a>
-    <a href="#lessons"><i>02</i>Как устроены занятия</a>
-    <a href="#reviews"><i>03</i>Отзывы</a>
-    <a href="#program"><i>04</i>Программа и цена</a>
-    <a href="#faq"><i>05</i>Вопросы</a>
+    <a href="#task"><i>02</i>Реши задачу</a>
+    <a href="#lessons"><i>03</i>Как устроены занятия</a>
+    <a href="#reviews"><i>04</i>Отзывы</a>
+    <a href="#program"><i>05</i>Программа и цена</a>
+    <a href="#faq"><i>06</i>Вопросы</a>
   </nav>
   <div class="menu__foot">
     <a href="#form" class="btn btn--accent btn--wide" data-goal="lessons"><span>Записаться на занятия</span></a>
@@ -172,7 +174,7 @@
 
         <p class="about__unis reveal">Ученики поступают в&nbsp;<span>ИТМО</span><span>МГТУ им. Баумана</span><span>МПУ</span><span>МАИ</span><span>МИРЭА</span></p>
 
-        <a href="#lessons" class="about__next reveal">Покажу, как устроены занятия <span aria-hidden="true">↓</span></a>
+        <a href="#task" class="about__next reveal">Давай покажу на одной задаче, как я объясняю <span aria-hidden="true">↓</span></a>
       </div>
 
       <figure class="about__now reveal" data-speed="-0.08">
@@ -186,11 +188,58 @@
   </div>
 </section>
 
+<!-- ============ 3. QUIZ ============ -->
+<section class="section task" id="task">
+  <div class="task__bg" aria-hidden="true" data-speed="0.12">0110 1001<br>1010 0110<br>0001 1111</div>
+  <div class="container task__inner">
+    <div class="task__intro">
+      <p class="section__num reveal"><span>02</span> / реши одну задачу со мной</p>
+      <h2 class="section__title reveal">Минута — и&nbsp;ты&nbsp;поймёшь, <mark>как я&nbsp;объясняю</mark></h2>
+      <p class="task__text reveal">Это задание №7 — по нему у меня есть собственные разборы. Ошибиться не страшно: ошибка просто покажет, куда смотреть.</p>
+      <a class="link reveal" href="https://t.me/dikiysema/64" target="_blank" rel="noopener">Пример разбора из канала ↗</a>
+    </div>
+
+    <div class="quiz reveal" id="quiz">
+      <div class="quiz__head">
+        <span class="quiz__badge">Задание №7</span>
+        <span class="quiz__dots"><i></i><i></i><i></i></span>
+      </div>
+      <p class="quiz__q">Несжатое изображение занимает <b>2&nbsp;Мбайт</b>. Его ширину и высоту уменьшили вдвое. Глубина цвета осталась прежней. Сколько памяти теперь занимают пиксели?</p>
+
+      <div class="quiz__options" role="group" aria-label="Варианты ответа">
+        <button class="quiz__opt" data-answer="wrong-1mb">1 Мбайт</button>
+        <button class="quiz__opt" data-answer="right">512 Кбайт</button>
+        <button class="quiz__opt" data-answer="wrong-256">256 Кбайт</button>
+      </div>
+
+      <div class="quiz__feedback" id="quizFeedback" aria-live="polite" hidden>
+        <div class="quiz__author">
+          <img src="assets/images/semen-now.webp" alt="" width="40" height="40">
+          <span>Семён</span>
+        </div>
+        <p class="quiz__msg" id="quizMsg"></p>
+        <div class="quiz__grids" id="quizGrids" hidden>
+          <div class="grid-demo">
+            <div class="grid-demo__cells grid-demo__cells--4" id="grid4"></div>
+            <span>было 4×4</span>
+          </div>
+          <span class="grid-demo__arrow">→</span>
+          <div class="grid-demo">
+            <div class="grid-demo__cells grid-demo__cells--2" id="grid2"></div>
+            <span>стало 2×2</span>
+          </div>
+        </div>
+        <button class="btn btn--ghost btn--sm quiz__retry" id="quizRetry" hidden><span>Попробовать ещё раз</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ 4. LESSONS ============ -->
 <section class="section lessons" id="lessons">
   <div class="container">
     <svg class="star star--lessons" data-speed="0.15" viewBox="0 0 100 100" aria-hidden="true"><use href="#star"/></svg>
-    <p class="section__num reveal"><span>02</span> / как устроены занятия</p>
+    <p class="section__num reveal"><span>03</span> / как устроены занятия</p>
     <h2 class="section__title reveal">Что будем делать <mark>на&nbsp;занятиях</mark> и&nbsp;между ними</h2>
 
     <div class="lessons__top">
@@ -247,7 +296,7 @@
       </picture>
     </figure>
     <div class="support__content">
-      <p class="section__num reveal"><span>03</span> / поддержка</p>
+      <p class="section__num reveal"><span>04</span> / поддержка</p>
       <h2 class="section__title reveal">А если все уже поняли, а&nbsp;<mark>я&nbsp;ещё нет?</mark></h2>
       <p class="support__answer reveal">Можно переспросить. На вебинаре разберём непонятный шаг, а если вопрос появится позже — задай его в чате мне и кураторам.</p>
 
@@ -271,7 +320,7 @@
   <div class="container">
     <div class="reviews__head">
       <div>
-        <p class="section__num reveal"><span>04</span> / отзывы и результаты</p>
+        <p class="section__num reveal"><span>05</span> / отзывы и результаты</p>
         <h2 class="section__title reveal">С какими целями приходят ребята и&nbsp;<mark>как сдают экзамен</mark></h2>
       </div>
       <a class="btn btn--ghost btn--sm reveal" href="https://t.me/otzyvbrayni" target="_blank" rel="noopener"><span>Все отзывы в Telegram</span>
@@ -370,7 +419,7 @@
 <!-- ============ 7. PROGRAM & PRICE ============ -->
 <section class="section program" id="program">
   <div class="container">
-    <p class="section__num reveal"><span>05</span> / программа и стоимость</p>
+    <p class="section__num reveal"><span>06</span> / программа и стоимость</p>
     <h2 class="section__title reveal"><mark>Что будем изучать</mark> и&nbsp;когда можно присоединиться</h2>
 
     <div class="program__grid">
@@ -413,7 +462,7 @@
 <section class="section lead" id="form">
   <div class="container lead__inner">
     <div class="lead__info">
-      <p class="section__num reveal"><span>06</span> / заявка</p>
+      <p class="section__num reveal"><span>07</span> / заявка</p>
       <h2 class="section__title reveal">Давай разберёмся, <mark>с&nbsp;чего тебе начать</mark></h2>
       <p class="lead__text reveal">Хочешь на занятия или пока есть вопрос? Оставь удобный контакт и сразу напиши, что беспокоит: например, «боюсь Python» или «застрял на 70 баллах».</p>
       <div class="cheat reveal" data-speed="-0.05">
@@ -475,7 +524,7 @@
 <section class="section faq" id="faq">
   <div class="container faq__inner">
     <div class="faq__head">
-      <p class="section__num reveal"><span>07</span> / вопросы</p>
+      <p class="section__num reveal"><span>08</span> / вопросы</p>
       <h2 class="section__title reveal">Что обычно хочется узнать <mark>до&nbsp;записи</mark></h2>
     </div>
     <div class="faq__list">
@@ -555,6 +604,7 @@
 </div>
 
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/quiz.js" defer></script>
 <script src="assets/js/form.js" defer></script>
 </body>
 </html>

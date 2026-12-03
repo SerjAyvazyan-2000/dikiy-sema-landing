@@ -63,7 +63,7 @@
   font-family: var(--f-display);
   font-weight: 800;
   font-size: clamp(2.05rem, 4.8vw, 4rem);
-  line-height: 1.04;
+  line-height: 1.1;
   letter-spacing: -.035em;
 }
 .hero__title .line { display: block; }
