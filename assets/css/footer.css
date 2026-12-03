@@ -12,13 +12,17 @@
 .footer .logo__text small { color: rgba(255, 255, 255, .8); font-size: 13px; }
 .footer__links { display: flex; flex-wrap: wrap; gap: 8px; }
 .footer__links a {
-  padding: 11px 20px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  color: #fff;
+  padding: 11px 20px 11px 16px;
   border-radius: 99px;
   border: 1.5px solid rgba(255, 255, 255, .85);
   font-weight: 700; font-size: 14.5px;
   transition: background-color .3s, color .3s;
 }
+.footer__links a img { width: 20px; height: 20px; flex-shrink: 0; transition: filter .3s; }
 .footer__links a:hover { background: #fff; color: var(--y); }
+.footer__links a:hover img { filter: brightness(0) saturate(100%) invert(45%) sepia(88%) saturate(2300%) hue-rotate(193deg) brightness(98%) contrast(94%); }
 .footer__bottom {
   margin-top: clamp(32px, 5vw, 56px);
   padding-top: 20px;
