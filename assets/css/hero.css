@@ -63,11 +63,11 @@
   font-family: var(--f-display);
   font-weight: 800;
   font-size: clamp(2.05rem, 4.8vw, 4rem);
-  line-height: 1.1;
+  line-height: 1.22;
   letter-spacing: -.035em;
 }
 .hero__title .line { display: block; }
-.hero__title mark { padding: 0 .14em; }
+.hero__title mark { padding: 0 .16em; border-radius: .26em; }
 .hero__title .line--sub {
   margin-top: .45em;
   font-size: .44em;
